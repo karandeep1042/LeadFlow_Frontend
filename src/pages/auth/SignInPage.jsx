@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link as RouterLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -28,6 +28,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import AuthLayout from '../../components/auth/AuthLayout';
+import DemoAccountsBar from '../../components/auth/DemoAccountsBar';
 import NotificationAlert from '../../components/common/NotificationAlert';
 import leadflowLogo from '../../assets/leadflow-logo.png';
 import { loginUser } from '../../redux/thunks/authThunk';
@@ -115,6 +116,12 @@ export const SignInPage = () => {
       return;
     }
     dispatch(loginUser({ email: email.trim(), password }));
+  };
+
+  const handleDemoLogin = (account) => {
+    setEmail(account.email);
+    setPassword(account.password);
+    dispatch(loginUser({ email: account.email, password: account.password }));
   };
 
   const handleSelectWorkspace = (ws) => {
@@ -262,6 +269,14 @@ export const SignInPage = () => {
           </Typography>
         </Box>
       </Box>
+
+      {import.meta.env.DEV && (
+        <DemoAccountsBar
+          onLogin={handleDemoLogin}
+          activeEmail={email}
+          disabled={loading}
+        />
+      )}
 
       {/* Multi-Workspace Selection Modal */}
       <Dialog
