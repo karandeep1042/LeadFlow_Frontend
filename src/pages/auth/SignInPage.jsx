@@ -270,13 +270,13 @@ export const SignInPage = () => {
         </Box>
       </Box>
 
-      {import.meta.env.DEV && (
+      {/* {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_ACCOUNTS === 'true') && ( */}
         <DemoAccountsBar
           onLogin={handleDemoLogin}
           activeEmail={email}
           disabled={loading}
         />
-      )}
+      {/* )} */}
 
       {/* Multi-Workspace Selection Modal */}
       <Dialog
